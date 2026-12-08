@@ -1,0 +1,41 @@
+{
+    "train": [
+        "drafter_0",
+        "drafter_1",
+        "drafter_10",
+        "drafter_11",
+        "drafter_12",
+        "drafter_13",
+        "drafter_14",
+        "drafter_16",
+        "drafter_17",
+        "drafter_19",
+        "drafter_2",
+        "drafter_20",
+        "drafter_21",
+        "drafter_23",
+        "drafter_24",
+        "drafter_26",
+        "drafter_27",
+        "drafter_28",
+        "drafter_29",
+        "drafter_3",
+        "drafter_30",
+        "drafter_31",
+        "drafter_4",
+        "drafter_5",
+        "drafter_6",
+        "drafter_7",
+        "drafter_8"
+    ],
+    "val": [
+        "drafter_22",
+        "drafter_25",
+        "drafter_9"
+    ],
+    "test": [
+        "drafter_-1",
+        "drafter_15",
+        "drafter_18"
+    ]
+}
