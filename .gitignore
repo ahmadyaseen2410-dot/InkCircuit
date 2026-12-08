@@ -1,0 +1,32 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+.env
+
+# Model weights
+modela/
+*.pt
+*.pth
+*.onnx
+
+# Downloaded datasets
+datasets/
+inputs/
+
+# Generated outputs
+outputs/
+runs/
+
+# Archives
+*.zip
+
+# IDE settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
