@@ -30,3 +30,299 @@ runs/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
+EOFcat >> .gitignore <<'EOF'
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
+EOFcat >> .gitignore <<'EOF'
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
+EOFcat >> .gitignore <<'EOF'
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
+EOFcat >> .gitignore <<'EOF'
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
+EOFcat >> .gitignore <<'EOF'
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
+EOFcat >> .gitignore <<'EOF'
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
+EOFcat >> .gitignore <<'EOF'
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
+EOFcat >> .gitignore <<'EOF'
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Generated outputs
+outputs/
+runs/
+*.log
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary scripts
+batch_ocr_temp.py
+lite_connectivity_v1.py
+
+# Datasets and secrets
+datasets/
+.env
