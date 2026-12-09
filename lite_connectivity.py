@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """InkCircuit lightweight connectivity: Stage 2 JSON + OpenCV, no model loading.
-Assumes dark ink on light paper, continuous wires, no unconnected crossings.
+Assumes dark ink on light paper; detected crossovers are paired conservatively.
 Outputs a candidate graph for human review; polarity is deliberately not guessed.
 """
 import argparse
@@ -10,6 +10,7 @@ import math
 from collections import Counter
 import cv2
 import numpy as np
+from crossover_connectivity import split_crossovers
 
 PASSIVE = {'resistor': 'ohm', 'capacitor.unpolarized': 'f', 'inductor': 'h', 'inductor.ferrite': 'h'}
 SOURCES = {'voltage.battery', 'voltage.dc'}
@@ -42,7 +43,6 @@ def analyze(image, meta, out, reach_ratio=.008, min_ratio=.012):
     ids=[str(c['id']) for c in comps]
     if len(set(ids))!=len(ids): raise ValueError('Duplicate component IDs')
     boxes=[box(c,w,h) for c in comps]; issues=[]; notes=[]
-    if any(c['type']=='crossover' for c in structural): issues.append('Crossover detected: this prototype cannot separate crossing wires. Review manually.')
     if any(c['type'] not in SUPPORTED for c in comps): issues.append('Unsupported components present: '+', '.join(sorted({c['type'] for c in comps if c['type'] not in SUPPORTED})))
     for i,(x,y,X,Y) in enumerate(boxes):
         for j,(a,b,A,B) in enumerate(boxes[:i]):
@@ -58,7 +58,11 @@ def analyze(image, meta, out, reach_ratio=.008, min_ratio=.012):
     # Mask *after* closing, so no symbol is accidentally bridged by morphology.
     for x,y,X,Y in boxes+[box(t,w,h) for t in texts]: binary[y:Y,x:X]=0
     cv2.setNumThreads(2)
-    count, lab, stats, _=cv2.connectedComponentsWithStats(binary,connectivity=8)
+    crosses=[box(s,w,h) for s in structural if s['type']=='crossover']
+    junctions=[box(s,w,h) for s in structural if s['type']=='junction']
+    binary,count,lab,stats,cross_errors,cross_notes,cross_details=split_crossovers(
+        binary,crosses,junctions,boxes+[box(t,w,h) for t in texts])
+    issues.extend(cross_errors); notes.extend(cross_notes)
     reach=max(3,round(diag*reach_ratio)); minimum=max(5,round(diag*min_ratio))
 
     # Adaptive connectivity-aware filtering
@@ -202,7 +206,8 @@ def analyze(image, meta, out, reach_ratio=.008, min_ratio=.012):
         if num<2: issues.append(f'{n}: only one component contact; possible open wire')
     if not any(c['type'] in SOURCES for c in graph['components']): issues.append('No supported DC voltage source detected')
     out.mkdir(parents=True,exist_ok=True)
-    save(out/'circuit_graph.json',graph); save(out/'review.json',{'status':'review_required','issues':issues,'notes':notes,'assumptions':['No unconnected crossings','All electrical connections continuous in binary mask','All values, source polarity and diode orientation require review'],'reach_px':reach,'min_wire_span_px':minimum})
+    save(out/'crossovers.json',cross_details)
+    save(out/'circuit_graph.json',graph); save(out/'review.json',{'status':'review_required','issues':issues,'notes':notes,'assumptions':['Detected crossovers paired geometrically; unrecognized crossings remain possible','Logical wire nets may bridge crossover mask gaps','All values, source polarity and diode orientation require review'],'reach_px':reach,'min_wire_span_px':minimum})
     for name,img in [('wire_binary.png',binary),('wire_nodes.png',wire_view),('connectivity.jpg',preview)]:
         if not cv2.imwrite(str(out/name),img): raise OSError('Cannot save '+name)
     print(f'{image.name}: {len(comps)} components, {len(nodes)} candidate nodes')
