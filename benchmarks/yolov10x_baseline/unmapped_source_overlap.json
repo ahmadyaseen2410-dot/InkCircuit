@@ -1,0 +1,14 @@
+{
+  "5": {
+    "instances": 156,
+    "no_overlap_ge_0.5": 52,
+    "xor": 59,
+    "nor": 21,
+    "or": 14,
+    "transistor.bjt": 1,
+    "resistor": 3,
+    "nand": 4,
+    "voltage.dc": 1,
+    "integrated_circuit": 1
+  }
+}

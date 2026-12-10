@@ -8,9 +8,14 @@ from PIL import Image
 from torchvision import transforms
 from ultralytics import YOLO
 
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+PARSEQ_DIR = str(BASE_DIR / "third_party" / "parseq-main")
+
 # ---------------- MODEL LOADING ----------------
 
-repo = Path.home() / "Desktop/HCD_reference"
+repo = Path.home() / "Desktop/Inkcircuit"
 parseq_dir = repo / "third_party/parseq-main"
 
 sys.path.insert(0, str(parseq_dir))

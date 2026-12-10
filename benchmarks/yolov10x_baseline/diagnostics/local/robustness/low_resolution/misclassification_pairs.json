@@ -1,0 +1,7 @@
+[
+  {
+    "truth": "resistor",
+    "prediction": "inductor",
+    "count": 1
+  }
+]

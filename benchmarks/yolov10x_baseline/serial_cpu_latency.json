@@ -1,0 +1,32 @@
+{
+  "note": "Serial CPU inference after both corpus sweeps stopped. Images decoded in advance.",
+  "image_count": 15,
+  "device": "cpu",
+  "threads": 3,
+  "imgsz": 640,
+  "max_det": 956,
+  "ap_floor": 0.001,
+  "model_load_ms": 101.49909999999984,
+  "latency_p50_ms": 3625.7222999999994,
+  "latency_p95_ms": 4113.263679999999,
+  "latency_mean_ms": 3408.701459999999,
+  "sampled_peak_process_rss_bytes": 409878528,
+  "initial_process_rss_bytes": 201637888,
+  "per_image_ms": {
+    "train/dlc_290_jpg.rf.e93f0b79e48d1e39504a761322b0bdce.jpg": 3607.240999999998,
+    "train/dlc_106_jpg.rf.98fe5c33bb6b4330bce1cef8654c893c.jpg": 3434.9429000000027,
+    "train/dlc_251_jpg.rf.0f0ca1ffd94f1bcbc104418c819b1d16.jpg": 3578.6370000000006,
+    "test/dlc_8_jpg.rf.324d68b3163de766d495d62568202773.jpg": 2346.2575,
+    "valid/dlc_265_jpg.rf.d5abf8e77bdb45a402a18c57722f666a.jpg": 1595.711699999999,
+    "train/dlc_26_jpg.rf.448b9785c8c8042e10da1bf2824afd09.jpg": 3734.534800000002,
+    "test/dlc_239_jpg.rf.b29a970a9818f3ab6479c3eb3f6f7c0d.jpg": 3943.1565000000005,
+    "train/dlc_3_jpg.rf.ba4c268a5a64b22ab3a1654e9e662207.jpg": 3625.7222999999994,
+    "train/dlc_7_jpg.rf.50fc10d2917f066f905762c9a5b4c982.jpg": 4010.6125000000006,
+    "train/dlc_199_jpg.rf.359570572c8c2672f3cfcadd24afb024.jpg": 3421.5773000000027,
+    "train/dlc_21_jpg.rf.b2733fdb9213943b5aa8b982450f5766.jpg": 4352.783099999996,
+    "train/dlc_287_jpg.rf.1dd2b369aa43dbba7b9dab7056624b7f.jpg": 3741.480100000004,
+    "train/dlc_148_jpg.rf.0a7543536439c6a39205a1d59f86ad5a.jpg": 3843.2783999999956,
+    "test/dlc_226_jpg.rf.8200861fcce92d444a4846fe119fc204.jpg": 3819.869599999997,
+    "valid/dlc_273_jpg.rf.609f3224e9aed6455dacb2c188d4ce1c.jpg": 2074.717199999995
+  }
+}

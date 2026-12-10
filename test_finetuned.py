@@ -3,7 +3,7 @@ from pathlib import Path
 
 model = YOLO("modela/weights/yolo/finetuned.pt")
 
-image = "inputs/c1.jpg"
+image = "inputs/c2.jpg"
 
 if not Path(image).is_file():
     raise FileNotFoundError(image)

@@ -4,7 +4,7 @@ import argparse
 import json
 import math
 import re
-import shutil
+from inkcircuit_web.runtime import ngspice_executable
 import subprocess
 from collections import Counter
 from datetime import datetime
@@ -155,9 +155,9 @@ def run(path, simulate):
             status['status'] = 'netlist_generated_unverified'
             print(cir.read_text())
             if simulate:
-                exe = shutil.which('ngspice')
+                exe = ngspice_executable()
                 if not exe:
-                    raise ValueError('ngspice not installed; netlist saved')
+                    raise ValueError('ngspice not found; install it, add it to PATH, or set NGSPICE_EXE. Netlist saved.')
                 result = subprocess.run([exe,'-b',str(cir.resolve())], capture_output=True, text=True, timeout=90)
                 log = result.stdout + '\n' + result.stderr
                 (out/'simulation.log').write_text(log)

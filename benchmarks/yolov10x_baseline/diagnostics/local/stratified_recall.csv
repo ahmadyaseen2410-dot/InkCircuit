@@ -1,0 +1,85 @@
+condition,slice,value,instances,tp,recall
+clean,box shape proxy,near-square box,365,344,0.9424657534246575
+clean,box shape proxy,tall box,93,89,0.956989247311828
+clean,box shape proxy,wide box,395,385,0.9746835443037974
+clean,class,inductor,157,157,1.0
+clean,class,resistor,583,548,0.9399656946826758
+clean,class,voltage.dc,113,113,1.0
+clean,mapped instances per image,1–3,46,46,1.0
+clean,mapped instances per image,4–7,704,673,0.9559659090909091
+clean,mapped instances per image,8+,103,99,0.9611650485436893
+clean,same-class multiplicity,multiple,728,693,0.9519230769230769
+clean,same-class multiplicity,single,125,125,1.0
+clean,source split,local,853,818,0.958968347010551
+blur,box shape proxy,near-square box,52,19,0.36538461538461536
+blur,box shape proxy,tall box,7,2,0.2857142857142857
+blur,box shape proxy,wide box,63,43,0.6825396825396826
+blur,class,inductor,25,15,0.6
+blur,class,resistor,84,39,0.4642857142857143
+blur,class,voltage.dc,13,10,0.7692307692307693
+blur,mapped instances per image,1–3,3,2,0.6666666666666666
+blur,mapped instances per image,4–7,111,60,0.5405405405405406
+blur,mapped instances per image,8+,8,2,0.25
+blur,same-class multiplicity,multiple,100,50,0.5
+blur,same-class multiplicity,single,22,14,0.6363636363636364
+blur,source split,local,122,64,0.5245901639344263
+low_resolution,box shape proxy,near-square box,52,45,0.8653846153846154
+low_resolution,box shape proxy,tall box,7,6,0.8571428571428571
+low_resolution,box shape proxy,wide box,63,57,0.9047619047619048
+low_resolution,class,inductor,25,25,1.0
+low_resolution,class,resistor,84,70,0.8333333333333334
+low_resolution,class,voltage.dc,13,13,1.0
+low_resolution,mapped instances per image,1–3,3,3,1.0
+low_resolution,mapped instances per image,4–7,111,99,0.8918918918918919
+low_resolution,mapped instances per image,8+,8,6,0.75
+low_resolution,same-class multiplicity,multiple,100,86,0.86
+low_resolution,same-class multiplicity,single,22,22,1.0
+low_resolution,source split,local,122,108,0.8852459016393442
+noise,box shape proxy,near-square box,52,42,0.8076923076923077
+noise,box shape proxy,tall box,7,7,1.0
+noise,box shape proxy,wide box,63,53,0.8412698412698413
+noise,class,inductor,25,25,1.0
+noise,class,resistor,84,64,0.7619047619047619
+noise,class,voltage.dc,13,13,1.0
+noise,mapped instances per image,1–3,3,3,1.0
+noise,mapped instances per image,4–7,111,92,0.8288288288288288
+noise,mapped instances per image,8+,8,7,0.875
+noise,same-class multiplicity,multiple,100,80,0.8
+noise,same-class multiplicity,single,22,22,1.0
+noise,source split,local,122,102,0.8360655737704918
+rotate90,box shape proxy,near-square box,52,20,0.38461538461538464
+rotate90,box shape proxy,tall box,63,38,0.6031746031746031
+rotate90,box shape proxy,wide box,7,3,0.42857142857142855
+rotate90,class,inductor,25,13,0.52
+rotate90,class,resistor,84,46,0.5476190476190477
+rotate90,class,voltage.dc,13,2,0.15384615384615385
+rotate90,mapped instances per image,1–3,3,2,0.6666666666666666
+rotate90,mapped instances per image,4–7,111,58,0.5225225225225225
+rotate90,mapped instances per image,8+,8,1,0.125
+rotate90,same-class multiplicity,multiple,100,54,0.54
+rotate90,same-class multiplicity,single,22,7,0.3181818181818182
+rotate90,source split,local,122,61,0.5
+shadow,box shape proxy,near-square box,52,48,0.9230769230769231
+shadow,box shape proxy,tall box,7,7,1.0
+shadow,box shape proxy,wide box,63,62,0.9841269841269841
+shadow,class,inductor,25,25,1.0
+shadow,class,resistor,84,79,0.9404761904761905
+shadow,class,voltage.dc,13,13,1.0
+shadow,mapped instances per image,1–3,3,3,1.0
+shadow,mapped instances per image,4–7,111,106,0.954954954954955
+shadow,mapped instances per image,8+,8,8,1.0
+shadow,same-class multiplicity,multiple,100,95,0.95
+shadow,same-class multiplicity,single,22,22,1.0
+shadow,source split,local,122,117,0.9590163934426229
+skew,box shape proxy,near-square box,56,51,0.9107142857142857
+skew,box shape proxy,tall box,3,3,1.0
+skew,box shape proxy,wide box,63,63,1.0
+skew,class,inductor,25,25,1.0
+skew,class,resistor,84,79,0.9404761904761905
+skew,class,voltage.dc,13,13,1.0
+skew,mapped instances per image,1–3,3,3,1.0
+skew,mapped instances per image,4–7,111,106,0.954954954954955
+skew,mapped instances per image,8+,8,8,1.0
+skew,same-class multiplicity,multiple,100,95,0.95
+skew,same-class multiplicity,single,22,22,1.0
+skew,source split,local,122,117,0.9590163934426229

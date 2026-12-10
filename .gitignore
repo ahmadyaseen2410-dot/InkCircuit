@@ -1,328 +1,41 @@
-# Python cache
+# Python environments
+.venv/
+venv/
+env/
 __pycache__/
 *.pyc
-
-# Virtual environments
-venv/
-.venv/
-.env
+.runtime/
 
 # Model weights
-modela/
 *.pt
 *.pth
 *.onnx
+*.safetensors
+*.ckpt
 
-# Downloaded datasets
+# Datasets and generated outputs
 datasets/
-inputs/
-
-# Generated outputs
 outputs/
 runs/
+.cpu-assets/
+.sim-tools/
+
+# Frontend dependencies
+node_modules/
+dist/
 
 # Archives
 *.zip
+*.tar
+*.gz
 
-# IDE settings
-.vscode/
-
-# Operating system files
-.DS_Store
-Thumbs.db
-
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
-*.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
+# Credentials
 .env
+.env.*
+!.env.example
 
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
+# Temporary files
 *.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
-.env
-
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
-*.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
-.env
-EOFcat >> .gitignore <<'EOF'
-
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
-*.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
-.env
-EOFcat >> .gitignore <<'EOF'
-
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
-*.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
-.env
-EOFcat >> .gitignore <<'EOF'
-
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
-*.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
-.env
-
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
-*.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
-.env
-EOFcat >> .gitignore <<'EOF'
-
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
-*.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
-.env
-EOFcat >> .gitignore <<'EOF'
-
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
-*.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
-.env
-EOFcat >> .gitignore <<'EOF'
-
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
-*.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
-.env
-EOFcat >> .gitignore <<'EOF'
-
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
-*.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
-.env
-EOFcat >> .gitignore <<'EOF'
-
-# Model weights
-*.pt
-*.pth
-*.onnx
-
-# Generated outputs
-outputs/
-runs/
-*.log
-
-# Python environments and cache
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# Temporary scripts
-batch_ocr_temp.py
-lite_connectivity_v1.py
-
-# Datasets and secrets
-datasets/
-.env
+*.tmp
+*.bak
+.pytest_cache/

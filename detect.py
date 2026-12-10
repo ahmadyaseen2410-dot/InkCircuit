@@ -6,7 +6,7 @@ model = YOLO("modela/weights/yolo/best.pt")
 start = time.perf_counter()
 
 results = model.predict(
-    source="inputs/circuit6.png",
+    source="inputs/c2.jpg",
     device="cpu",
     imgsz=640,
     conf=0.25

@@ -1,0 +1,41 @@
+{
+  "method": "Include one separately scored image after clamping the normalized box by <0.00005 to the image boundary.",
+  "original_image_unchanged": true,
+  "adjustments": [
+    {
+      "image": "valid/dlc_276_jpg.rf.02964d1836a7ec7cb84a002dffc39722.jpg",
+      "normalized_overrun": 1.2285012285007113e-05,
+      "pixel_overrun": 0.004999999999997895
+    }
+  ],
+  "clean_strict": {
+    "scored_images": 294,
+    "instances": 1044,
+    "map50": 0.5159710569445031,
+    "map50_95": 0.17525154065759038,
+    "precision": 0.6318622174381054,
+    "recall": 0.5622605363984674,
+    "f1": 0.5950329447541814
+  },
+  "sensitivity": {
+    "scored_images": 295,
+    "instances": 1047,
+    "classes_with_ground_truth": 6,
+    "tp": 587,
+    "fp": 342,
+    "fn": 460,
+    "map50": 0.5149453694131519,
+    "map50_95": 0.1747815855905138,
+    "precision": 0.6318622174381054,
+    "recall": 0.5606494746895893,
+    "f1": 0.5941295546558703,
+    "errors": {
+      "overlap_different_class": 171,
+      "poor_localization_same_class": 44,
+      "duplicate_same_class": 2,
+      "background_or_unlabeled": 125,
+      "small_instances": 61,
+      "small_misses": 13
+    }
+  }
+}
