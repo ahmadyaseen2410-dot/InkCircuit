@@ -1,7 +1,0 @@
-condition,class_id,class_name,tp,duplicate,wrong_class,localization,background_or_unlabeled
-clean,36,xor,53,0,0,3,60
-clean,37,and,179,0,36,7,3
-clean,38,or,155,0,127,4,29
-clean,39,not,100,1,3,29,2
-clean,40,nand,51,0,1,0,8
-clean,41,nor,49,1,4,1,23

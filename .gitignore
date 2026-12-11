@@ -39,3 +39,7 @@ dist/
 *.tmp
 *.bak
 .pytest_cache/
+third_party/
+archive/
+benchmarks/
+*.7z
