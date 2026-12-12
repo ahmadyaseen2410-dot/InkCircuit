@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inkcircuit-diagnosis:tool-call:1.0",
+  "title": "Allowlisted Diagnosis Tool Call",
+  "type": "object",
+  "required": ["call_id", "tool", "arguments"],
+  "properties": {
+    "call_id": {"type": "string", "minLength": 1},
+    "tool": {"enum": ["get_diagnostics", "get_circuit_graph", "inspect_image_region", "inspect_component", "inspect_net", "propose_correction", "validate_candidate", "simulate_candidate", "render_candidate"]},
+    "arguments": {"type": "object"},
+    "timeout_ms": {"type": "integer", "minimum": 1, "maximum": 300000}
+  },
+  "additionalProperties": false
+}

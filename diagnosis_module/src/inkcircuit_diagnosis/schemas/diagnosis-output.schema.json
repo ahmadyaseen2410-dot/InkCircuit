@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inkcircuit-diagnosis:diagnosis-output:1.0",
+  "title": "InkCircuit Diagnosis Result",
+  "type": "object",
+  "required": ["schema_version", "diagnosis_id", "status", "diagnostics", "proposed_patches", "validation"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "diagnosis_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["analyzed", "proposed", "validated", "requires_review", "blocked"]},
+    "input_circuit_id": {"type": "string"},
+    "diagnostics": {"type": "array", "items": {"$ref": "#/$defs/diagnostic"}},
+    "proposed_patches": {"type": "array", "items": {"$ref": "#/$defs/patch"}},
+    "candidate_circuit": {"$ref": "urn:inkcircuit-diagnosis:circuit-input:1.0"},
+    "validation": {"$ref": "#/$defs/validation"},
+    "simulation": {"$ref": "#/$defs/simulation"},
+    "schematic_artifact": {"type": ["string", "null"]},
+    "agent_trace": {"type": "array", "items": {"type": "object"}},
+    "created_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "diagnostic": {
+      "type": "object", "required": ["code", "severity", "message"],
+      "properties": {"code": {"type": "string"}, "severity": {"enum": ["info", "warning", "error", "critical"]}, "message": {"type": "string"}, "component_refs": {"type": "array", "items": {"type": "string"}}, "evidence_refs": {"type": "array", "items": {"type": "string"}}, "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}, "suggested_patch_ids": {"type": "array", "items": {"type": "string"}}},
+      "additionalProperties": true
+    },
+    "patch": {
+      "type": "object", "required": ["patch_id", "operation", "target", "rationale"],
+      "properties": {"patch_id": {"type": "string"}, "operation": {"enum": ["set_value", "delete_component", "replace_component", "rewire_terminal", "add_component"]}, "target": {"type": "object"}, "before": {}, "after": {}, "rationale": {"type": "string"}, "evidence_refs": {"type": "array", "items": {"type": "string"}}, "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}},
+      "additionalProperties": true
+    },
+    "validation": {
+      "type": "object", "required": ["schema_valid", "electrical_constraints"],
+      "properties": {"schema_valid": {"type": "boolean"}, "electrical_constraints": {"type": "array", "items": {"type": "object", "required": ["rule_id", "passed"], "properties": {"rule_id": {"type": "string"}, "passed": {"type": "boolean"}, "message": {"type": "string"}}}}, "simulation_ready": {"type": ["boolean", "null"]}},
+      "additionalProperties": true
+    },
+    "simulation": {
+      "type": "object", "required": ["status"],
+      "properties": {"status": {"enum": ["not_run", "succeeded", "failed", "unsupported"]}, "engine": {"type": ["string", "null"]}, "analysis": {"type": ["string", "null"]}, "measurements": {"type": "array", "items": {"type": "object"}}, "diagnostics": {"type": "array", "items": {"type": "string"}}},
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

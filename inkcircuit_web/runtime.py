@@ -22,6 +22,7 @@ def ngspice_executable():
         Path('C:/Spice64/bin'),
         Path(os.environ.get('ProgramFiles', 'C:/Program Files')) / 'ngspice/bin',
         ROOT / 'third_party/ngspice/Spice64/bin',
+        ROOT / 'diagnosis_module/runtime/ngspice-47/Spice64/bin',
         ROOT / 'third_party/ngspice/bin',
     ]
     for folder in folders:

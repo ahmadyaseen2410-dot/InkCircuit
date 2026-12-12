@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "diagnosis_id": "fixture-d1",
+  "status": "analyzed",
+  "diagnostics": [],
+  "proposed_patches": [],
+  "validation": {
+    "schema_valid": true,
+    "electrical_constraints": []
+  },
+  "simulation": {
+    "status": "not_run"
+  }
+}

@@ -5,6 +5,8 @@ Outputs a candidate graph for human review; polarity is deliberately not guessed
 """
 import argparse
 import json
+import os
+import time
 from pathlib import Path
 import math
 from collections import Counter
@@ -33,7 +35,11 @@ def box(obj, w, h):
 
 
 def analyze(image, meta, out, reach_ratio=.008, min_ratio=.012):
+    _profile_started = time.perf_counter()
+    _profile = {}
+    _t = time.perf_counter()
     bgr=cv2.imread(str(image))
+    _profile['image_read_seconds'] = time.perf_counter() - _t
     if bgr is None: raise ValueError('Cannot read image '+str(image))
     h,w=bgr.shape[:2]; diag=math.hypot(w,h)
     if Path(meta['image']).name!=image.name or meta['image_size']!=[w,h]:
@@ -48,6 +54,7 @@ def analyze(image, meta, out, reach_ratio=.008, min_ratio=.012):
         for j,(a,b,A,B) in enumerate(boxes[:i]):
             if max(x,a)<min(X,A) and max(y,b)<min(Y,B): issues.append(f'{ids[i]} and {ids[j]} overlap; review detection boxes')
     # Local contrast threshold, robust to uneven illumination; small close repairs tiny gaps only.
+    _t = time.perf_counter()
     gray=cv2.cvtColor(bgr,cv2.COLOR_BGR2GRAY)
     block=max(15,round(diag*.025)|1)
     block=min(block, (min(w,h)-1)|1)
@@ -57,11 +64,14 @@ def analyze(image, meta, out, reach_ratio=.008, min_ratio=.012):
     binary=cv2.morphologyEx(binary,cv2.MORPH_CLOSE,np.ones((k,k),np.uint8))
     # Mask *after* closing, so no symbol is accidentally bridged by morphology.
     for x,y,X,Y in boxes+[box(t,w,h) for t in texts]: binary[y:Y,x:X]=0
+    _profile['opencv_preprocess_seconds'] = time.perf_counter() - _t
     cv2.setNumThreads(2)
     crosses=[box(s,w,h) for s in structural if s['type']=='crossover']
     junctions=[box(s,w,h) for s in structural if s['type']=='junction']
+    _t = time.perf_counter()
     binary,count,lab,stats,cross_errors,cross_notes,cross_details=split_crossovers(
         binary,crosses,junctions,boxes+[box(t,w,h) for t in texts])
+    _profile['crossover_and_connected_component_labeling_seconds'] = time.perf_counter() - _t
     issues.extend(cross_errors); notes.extend(cross_notes)
     reach=max(3,round(diag*reach_ratio)); minimum=max(5,round(diag*min_ratio))
 
@@ -116,6 +126,7 @@ def analyze(image, meta, out, reach_ratio=.008, min_ratio=.012):
         return sorted(result, key=lambda t: (t[2], t[1]))
 
     # Find short fragments that connect multiple components.
+    _terminal_started = time.perf_counter()
     raw_contacts = [
         find_contacts(bbox, reach, eligible)
         for bbox in boxes
@@ -169,7 +180,9 @@ def analyze(image, meta, out, reach_ratio=.008, min_ratio=.012):
             )
 
     binary[~keep[lab]] = 0
+    _profile['terminal_contact_detection_seconds'] = time.perf_counter() - _terminal_started
 
+    _graph_started = time.perf_counter()
     nodes={n:f'N{i}' for i,n in enumerate(sorted({t[0] for cs in contacts for t in cs}),1)}
     graph={'source':'YOLO/PARSeq metadata + OpenCV candidate connectivity; review required', 'ground':None,'components':[]}
     colors=[(30,120,250),(40,180,30),(220,70,40),(180,60,200),(10,180,190),(160,90,20)]
@@ -210,6 +223,14 @@ def analyze(image, meta, out, reach_ratio=.008, min_ratio=.012):
     save(out/'circuit_graph.json',graph); save(out/'review.json',{'status':'review_required','issues':issues,'notes':notes,'assumptions':['Detected crossovers paired geometrically; unrecognized crossings remain possible','Logical wire nets may bridge crossover mask gaps','All values, source polarity and diode orientation require review'],'reach_px':reach,'min_wire_span_px':minimum})
     for name,img in [('wire_binary.png',binary),('wire_nodes.png',wire_view),('connectivity.jpg',preview)]:
         if not cv2.imwrite(str(out/name),img): raise OSError('Cannot save '+name)
+    _profile['graph_construction_and_preview_overlay_seconds'] = time.perf_counter() - _graph_started
+    _profile['total_analyze_seconds'] = time.perf_counter() - _profile_started
+    _profile_file = os.environ.get('INKCIRCUIT_PROFILE_FILE')
+    if _profile_file:
+        try:
+            Path(_profile_file).write_text(json.dumps(_profile, allow_nan=False, indent=2), encoding='utf-8')
+        except OSError as exc:
+            print('Profiling sidecar unavailable:', str(exc))
     print(f'{image.name}: {len(comps)} components, {len(nodes)} candidate nodes')
     for c in graph['components']:
         print(c['id'],c['type'],c['value'],[(p['id'],p['node'],(p['x'],p['y'])) for p in c['connections']])

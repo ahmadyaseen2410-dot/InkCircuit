@@ -1,0 +1,93 @@
+{
+  "fixture_kind": "SYNTHETIC_TEST_EVIDENCE_NOT_A_REAL_SIMULATION",
+  "synthetic_fixture": true,
+  "circuit": {
+    "schema_version": "1.0",
+    "circuit_id": "synthetic-phase5-series",
+    "image_artifact": "synthetic:image:schematic-1",
+    "nodes": [
+      {
+        "id": "N1",
+        "ground": false
+      },
+      {
+        "id": "N0",
+        "ground": true
+      }
+    ],
+    "components": [
+      {
+        "id": "V1",
+        "type": "voltage.dc",
+        "value": 5.0,
+        "unit": "V",
+        "confidence": 0.98,
+        "evidence_refs": [
+          "synthetic:detection:V1"
+        ],
+        "terminals": [
+          {
+            "id": "P",
+            "node_id": "N1"
+          },
+          {
+            "id": "N",
+            "node_id": "N0"
+          }
+        ]
+      },
+      {
+        "id": "R1",
+        "type": "resistor",
+        "value": 1000.0,
+        "unit": "ohm",
+        "confidence": 0.9,
+        "evidence_refs": [
+          "synthetic:detection:R1"
+        ],
+        "terminals": [
+          {
+            "id": "1",
+            "node_id": "N1"
+          },
+          {
+            "id": "2",
+            "node_id": "N0"
+          }
+        ]
+      }
+    ],
+    "observations": [],
+    "constraints": [],
+    "metadata": {
+      "synthetic_fixture": true
+    }
+  },
+  "visual_observations": [],
+  "simulation": {
+    "status": "succeeded",
+    "engine": "synthetic-test-adapter",
+    "analysis": "op",
+    "measurements": [
+      {
+        "kind": "node_voltage",
+        "reference": "N0",
+        "value": 0.0,
+        "unit": "V"
+      },
+      {
+        "kind": "node_voltage",
+        "reference": "N1",
+        "value": 5.0,
+        "unit": "V"
+      },
+      {
+        "kind": "branch_current",
+        "reference": "R1",
+        "value": 0.01,
+        "unit": "A"
+      }
+    ],
+    "diagnostics": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "circuit_id": "synthetic-fixture",
+  "nodes": [
+    {
+      "id": "N1",
+      "ground": false
+    },
+    {
+      "id": "N0",
+      "ground": true
+    }
+  ],
+  "components": [
+    {
+      "id": "V1",
+      "type": "voltage.dc",
+      "value": 5,
+      "unit": "V",
+      "terminals": [
+        {
+          "id": "P",
+          "node_id": "N1"
+        },
+        {
+          "id": "N",
+          "node_id": "N0"
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "value": 1000,
+      "unit": "ohm",
+      "terminals": [
+        {
+          "id": "1",
+          "node_id": "N1"
+        },
+        {
+          "id": "2",
+          "node_id": "N0"
+        }
+      ]
+    }
+  ]
+}

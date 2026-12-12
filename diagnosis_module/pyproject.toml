@@ -1,0 +1,10 @@
+[project]
+name = "inkcircuit-diagnosis"
+version = "0.1.0"
+description = "Standalone multimodal circuit diagnosis and correction engine scaffold"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.inkcircuit-diagnosis]
+schema-version = "1.0"
+integration-api-version = "v1"

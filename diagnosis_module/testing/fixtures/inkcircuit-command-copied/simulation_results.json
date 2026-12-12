@@ -1,0 +1,189 @@
+{
+  "analysis": "DC operating point",
+  "reference_node": "N6",
+  "nodes": {
+    "N1": 5.0,
+    "N2": 5.0,
+    "N3": 5.0,
+    "N4": 0.0,
+    "N5": 5.0,
+    "N6": 0.0
+  },
+  "components": [
+    {
+      "id": "R1",
+      "type": "resistor",
+      "value": 2.0,
+      "unit": "ohm",
+      "voltage": 5.0,
+      "current": 2.5,
+      "power": 12.5,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N2",
+          "role": "passive",
+          "x": 466,
+          "y": 205
+        },
+        {
+          "id": "P2",
+          "node": "N4",
+          "role": "passive",
+          "x": 462,
+          "y": 297
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "type": "capacitor.unpolarized",
+      "value": 4.9999999999999996e-06,
+      "unit": "F",
+      "voltage": 5.0,
+      "current": 0.0,
+      "power": 0.0,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N5",
+          "role": "passive",
+          "x": 701,
+          "y": 332
+        },
+        {
+          "id": "P2",
+          "node": "N6",
+          "role": "passive",
+          "x": 706,
+          "y": 408
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "value": 2.0,
+      "unit": "ohm",
+      "voltage": 0.0,
+      "current": 0.0,
+      "power": 0.0,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N1",
+          "role": "passive",
+          "x": 699,
+          "y": 220
+        },
+        {
+          "id": "P2",
+          "node": "N5",
+          "role": "passive",
+          "x": 704,
+          "y": 308
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "type": "inductor",
+      "value": 3.0,
+      "unit": "H",
+      "voltage": 0.0,
+      "current": -2.5,
+      "power": -0.0,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N2",
+          "role": "passive",
+          "x": 408,
+          "y": 103
+        },
+        {
+          "id": "P2",
+          "node": "N3",
+          "role": "passive",
+          "x": 286,
+          "y": 123
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "type": "inductor",
+      "value": 3.0,
+      "unit": "H",
+      "voltage": 0.0,
+      "current": 2.5,
+      "power": 0.0,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N4",
+          "role": "passive",
+          "x": 461,
+          "y": 336
+        },
+        {
+          "id": "P2",
+          "node": "N6",
+          "role": "passive",
+          "x": 471,
+          "y": 448
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "type": "inductor",
+      "value": 2.0,
+      "unit": "H",
+      "voltage": 0.0,
+      "current": 0.0,
+      "power": 0.0,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N1",
+          "role": "passive",
+          "x": 679,
+          "y": 81
+        },
+        {
+          "id": "P2",
+          "node": "N2",
+          "role": "passive",
+          "x": 575,
+          "y": 96
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "type": "voltage.dc",
+      "value": 5.0,
+      "unit": "V",
+      "voltage": 5.0,
+      "current": -2.5,
+      "power": -12.5,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N3",
+          "role": "positive",
+          "x": 128,
+          "y": 213
+        },
+        {
+          "id": "P2",
+          "node": "N6",
+          "role": "negative",
+          "x": 133,
+          "y": 355
+        }
+      ]
+    }
+  ]
+}

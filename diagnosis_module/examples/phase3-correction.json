@@ -1,0 +1,11 @@
+[
+  {
+    "operation": "set_value",
+    "args": [
+      "R1",
+      2000,
+      "ohm"
+    ],
+    "rationale": "Phase 3 netlist and schematic workflow check"
+  }
+]

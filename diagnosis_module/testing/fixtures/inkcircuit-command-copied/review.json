@@ -1,0 +1,15 @@
+{
+  "status": "review_required",
+  "issues": [],
+  "notes": [
+    "Short wire fragments retained: 1",
+    "V1: verify it is a DC voltage source, not a current source"
+  ],
+  "assumptions": [
+    "Detected crossovers paired geometrically; unrecognized crossings remain possible",
+    "Logical wire nets may bridge crossover mask gaps",
+    "All values, source polarity and diode orientation require review"
+  ],
+  "reach_px": 9,
+  "min_wire_span_px": 40
+}

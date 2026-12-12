@@ -268,6 +268,11 @@ def build(run):
     # Files are saved only after all checks pass.
     (run/'digital_schematic.svg').write_text(svg,encoding='utf-8')
     (run/'digital_topology.json').write_text(json.dumps(dict(layout=layout['mode'],net_terminals=topology,voltages=voltage,animated_segments=count,source_status=status['status'],recognition_verified=False),indent=2,allow_nan=False)+'\n',encoding='utf-8')
+    results=dict(analysis='DC operating point',reference_node=graph['ground'],nodes=voltage,
+                 components=[dict(id=c['id'],type=c['type'],value=c.get('value'),unit=c.get('unit'),
+                                 voltage=c.get('voltage'),current=c.get('current'),power=c.get('power'),
+                                 connections=c['connections']) for c in cs])
+    (run/'simulation_results.json').write_text(json.dumps(results,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     out=run/'digital_simulation.html';out.write_text(page,encoding='utf-8')
     print('Layout:',layout['mode'],'| Components:',len(cs),'| Nets:',len(nodes),'| Animated segments:',count)
     print('Topology validation: PASS (against simulated graph, not original drawing)')

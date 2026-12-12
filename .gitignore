@@ -1,45 +1,31 @@
-# Python environments
-.venv/
-venv/
-env/
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
+
+.venv-backup/
+.venv-before-migration/
 .runtime/
 
-# Model weights
-*.pt
-*.pth
-*.onnx
-*.safetensors
-*.ckpt
-
-# Datasets and generated outputs
-datasets/
 outputs/
+logs/
+temp/
+.cache/
+artifacts/
+verification_artifacts/
+Ultralytics/
 runs/
-.cpu-assets/
-.sim-tools/
+history/
+datasets/
 
-# Frontend dependencies
-node_modules/
-dist/
+best.pt
 
-# Archives
-*.zip
-*.tar
-*.gz
-
-# Credentials
 .env
 .env.*
-!.env.example
+*.pem
+*.key
 
-# Temporary files
-*.log
-*.tmp
-*.bak
-.pytest_cache/
-third_party/
-archive/
-benchmarks/
-*.7z
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InkCircuit Diagnosis | Standalone</title>
+<style>
+body{font:15px system-ui,sans-serif;margin:0;background:#f3f5f7;color:#17212b}header{background:#12334a;color:white;padding:16px 24px}main{max-width:1250px;margin:20px auto;padding:0 16px}section{background:white;border:1px solid #d7e0e5;border-radius:8px;padding:16px;margin:12px 0}h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 12px}label{display:inline-block;margin:6px 12px 6px 0}button{padding:8px 12px;margin:4px;border:0;border-radius:5px;background:#176b87;color:white;cursor:pointer}button.secondary{background:#526570}button.danger{background:#a53f3f}input,select{padding:7px;border:1px solid #aebdc5;border-radius:4px}pre{white-space:pre-wrap;overflow:auto;max-height:350px;background:#f5f7f8;padding:12px;border-radius:5px}img.preview{max-width:100%;max-height:420px}svg{max-width:100%;height:auto;border:1px solid #dce3e7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{padding:8px;background:#edf4f5;border-radius:5px}.error{color:#9b2929}small{color:#4c606a}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style></head><body><header><h1>InkCircuit Diagnosis — Standalone Testing Interface</h1></header>
+<main>
+<section><h2>Load copied recognition outputs</h2><p>Supply InkCircuit_Command JSON artifacts. Image and JSON remain in this standalone project. No recognition or VLM inference is performed here.</p>
+<label>Circuit image <input id="image" type="file" accept="image/*"></label><br>
+<label>Recognition JSON <input id="recognition" type="file" accept="application/json,.json"></label>
+<label>Electrical graph JSON <input id="graph" type="file" accept="application/json,.json"></label><br>
+<label>Review JSON <input id="review" type="file" accept="application/json,.json"></label>
+<label>Simulation results JSON <input id="simulation" type="file" accept="application/json,.json"></label>
+<label>Job JSON <input id="job" type="file" accept="application/json,.json"></label><br>
+<button id="analyze">Analyze uploaded outputs</button><button class="secondary" id="sample">Load copied Command sample</button><span id="status" class="status">Checking local service…</span></section>
+<section><h2>Recognition and verification</h2><div id="summary"></div><div class="grid"><div><h3>Detected electrical graph</h3><pre id="graphview">No circuit loaded.</pre></div><div><h3>Diagnostics and root cause</h3><pre id="diagnostics">—</pre></div></div><h3>Source image</h3><div id="imageview"></div></section>
+<section><h2>Candidate correction</h2><p>Only explicit user-entered component value and optional reference-ground edits are offered. Approval requires validation and a real Ngspice run. Ambiguous source/diode terminal roles block simulation.</p>
+<label>Component <select id="component"></select></label><label>Value <input id="value" type="number" step="any"></label><label>Unit <input id="unit" placeholder="ohm, V, F…"></label><label>Set ground <select id="ground"><option value="">Keep current assignment</option></select></label>
+<button id="prepare">Prepare, validate, simulate and render</button><button id="approve">Approve</button><button class="danger" id="reject">Reject</button><button class="secondary" id="undo">Undo</button><pre id="candidate">No candidate.</pre></section>
+<section><h2>Schematic previews</h2><div class="grid"><div><h3>Original</h3><div id="originalsvg"></div></div><div><h3>Candidate</h3><div id="candidatesvg"></div></div></div></section>
+<section><h2>Simulation and timing</h2><pre id="simulationview">No simulation result supplied.</pre><pre id="latency">—</pre></section>
+</main><script>
+let state=null;const $=id=>document.getElementById(id);const show=(id,x)=>$(id).textContent=typeof x==='string'?x:JSON.stringify(x,null,2);
+async function api(path,payload){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw Error(d.error||r.statusText);return d}
+async function readJson(id,required=false){const f=$(id).files[0];if(!f){if(required)throw Error('Select '+id+' JSON.');return null}return JSON.parse(await f.text())}
+async function readImage(){const f=$('image').files[0];if(!f)return null;return{name:f.name,mime:f.type||'application/octet-stream',data:await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)})}}
+async function loadBundle(b){state=await api('/api/analyze',b);draw()}
+function draw(){if(!state)return;show('summary',{source:state.source_summary,root_cause:state.root_cause.classification,explanation:state.root_cause.explanation,vlm:state.vlm});show('graphview',{components:state.components,nodes:state.nodes,connected_groups:state.connected_groups,adapter_diagnostics:state.adapter_diagnostics});show('diagnostics',state.diagnostics);show('candidate',state.candidate||'No candidate prepared.');show('simulationview',state.simulation);show('latency',state.latencies);
+const select=$('component');select.replaceChildren(...state.components.map(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.id+' — '+c.type;return o}));const ground=$('ground');ground.replaceChildren(new Option('Keep current assignment',''),...state.nodes.map(n=>new Option(n.id+(n.ground?' (ground)':''),n.id)));
+$('originalsvg').innerHTML=state.original_svg||'';$('candidatesvg').innerHTML=state.candidate_svg||'';$('imageview').innerHTML=state.original_image?'<img class="preview" src="'+state.original_image+'" alt="Uploaded circuit">':'<small>No image artifact supplied.</small>';
+$('approve').disabled=!(state.candidate&&state.candidate.approval_ready);}
+async function act(action){if(!state)throw Error('Load a circuit first.');state=await api('/api/action',{session_id:state.session_id,action});draw()}
+$('analyze').onclick=async()=>{try{await loadBundle({recognition:await readJson('recognition',true),circuit_graph:await readJson('graph',true),review:await readJson('review'),simulation_results:await readJson('simulation'),job:await readJson('job'),image:await readImage()})}catch(e){show('status',e.message)}};
+$('sample').onclick=async()=>{try{const r=await fetch('/api/sample');const b=await r.json();if(!r.ok)throw Error(b.error);await loadBundle(b)}catch(e){show('status',e.message)}};
+$('prepare').onclick=async()=>{try{if(!state)throw Error('Load a circuit first.');state=await api('/api/candidate',{session_id:state.session_id,component_id:$('component').value,value:$('value').value,unit:$('unit').value,ground_node:$('ground').value||null});draw()}catch(e){show('candidate',{error:e.message})}};
+$('approve').onclick=()=>act('approve').catch(e=>show('candidate',{error:e.message}));$('reject').onclick=()=>act('reject').catch(e=>show('candidate',{error:e.message}));$('undo').onclick=()=>act('undo').catch(e=>show('candidate',{error:e.message}));
+fetch('/api/status').then(r=>r.json()).then(x=>show('status',x.status+' — '+x.host+':'+x.port+'; VLM '+x.vlm.status)).catch(e=>show('status','Local service unavailable: '+e.message));
+</script></body></html>

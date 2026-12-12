@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inkcircuit-diagnosis:circuit-input:1.0",
+  "title": "InkCircuit Diagnosis Circuit Input",
+  "type": "object",
+  "required": ["schema_version", "circuit_id", "components"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "circuit_id": {"type": "string", "minLength": 1},
+    "image_artifact": {"type": ["string", "null"], "description": "Opaque artifact reference; never an arbitrary host filesystem path."},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "components": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/component"}},
+    "observations": {"type": "array", "items": {"$ref": "#/$defs/observation"}},
+    "constraints": {"type": "array", "items": {"type": "object"}},
+    "metadata": {"type": "object"}
+  },
+  "$defs": {
+    "node": {
+      "type": "object", "required": ["id"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "label": {"type": ["string", "null"]}, "ground": {"type": "boolean"}},
+      "additionalProperties": true
+    },
+    "terminal": {
+      "type": "object", "required": ["id"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "role": {"type": ["string", "null"]}, "node_id": {"type": ["string", "null"]}, "position": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2}},
+      "additionalProperties": true
+    },
+    "component": {
+      "type": "object", "required": ["id", "type", "terminals"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "type": {"type": "string", "minLength": 1}, "value": {"type": ["number", "null"]}, "unit": {"type": ["string", "null"]}, "terminals": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/terminal"}}, "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}, "evidence_refs": {"type": "array", "items": {"type": "string"}}, "attributes": {"type": "object"}},
+      "additionalProperties": true
+    },
+    "observation": {
+      "type": "object", "required": ["kind", "evidence_ref"],
+      "properties": {"kind": {"type": "string"}, "text": {"type": ["string", "null"]}, "box_xyxy": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4}, "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}, "evidence_ref": {"type": "string"}},
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
