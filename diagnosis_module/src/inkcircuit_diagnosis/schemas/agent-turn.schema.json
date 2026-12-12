@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inkcircuit-diagnosis:agent-turn:1.0",
+  "title": "Structured local VLM agent response",
+  "type": "object",
+  "required": ["explanation", "evidence_refs", "tool_calls"],
+  "properties": {
+    "explanation": {"type": "string"},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "tool_calls": {"type": "array", "maxItems": 6, "items": {"$ref": "urn:inkcircuit-diagnosis:tool-call:1.0"}},
+    "uncertainty": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

@@ -3,7 +3,9 @@
 import argparse
 import json
 import math
+import os
 import re
+import time
 from inkcircuit_web.runtime import ngspice_executable
 import subprocess
 from collections import Counter
@@ -139,26 +141,38 @@ def netlist(graph):
 
 
 def run(path, simulate):
+    _profile_started = time.perf_counter()
+    _profile = {}
     out = path.parent / 'simulation_auto' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
     out.mkdir(parents=True, exist_ok=False)
     status = {'input':str(path), 'status':'skipped', 'errors':[], 'assumptions':[]}
     print('\n===', path, '===')
     try:
+        _t = time.perf_counter()
         graph = json.loads(path.read_text())
         rp = path.parent / 'review.json'
         report = json.loads(rp.read_text()) if rp.is_file() else {}
+        _profile['graph_and_review_read_seconds'] = time.perf_counter() - _t
+        _t = time.perf_counter()
         candidate, errors, warnings = prepare(graph, report)
+        _profile['electrical_validation_seconds'] = time.perf_counter() - _t
         status.update(errors=errors, assumptions=warnings)
         if candidate is not None:
+            _t = time.perf_counter()
             save(out/'circuit_graph_auto.json', candidate)
             cir = out/'circuit.cir'; cir.write_text(netlist(candidate))
+            _profile['netlist_generation_and_write_seconds'] = time.perf_counter() - _t
             status['status'] = 'netlist_generated_unverified'
             print(cir.read_text())
             if simulate:
+                _t = time.perf_counter()
                 exe = ngspice_executable()
+                _profile['ngspice_executable_lookup_seconds'] = time.perf_counter() - _t
                 if not exe:
                     raise ValueError('ngspice not found; install it, add it to PATH, or set NGSPICE_EXE. Netlist saved.')
+                _t = time.perf_counter()
                 result = subprocess.run([exe,'-b',str(cir.resolve())], capture_output=True, text=True, timeout=90)
+                _profile['ngspice_process_execution_seconds'] = time.perf_counter() - _t
                 log = result.stdout + '\n' + result.stderr
                 (out/'simulation.log').write_text(log)
                 print(log)
@@ -167,7 +181,16 @@ def run(path, simulate):
                 status['status'] = 'simulated_unverified'
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as e:
         status['status'] = 'failed'; status['errors'].append(str(e))
+    _t = time.perf_counter()
     save(out/'status.json',status)
+    _profile['status_write_seconds'] = time.perf_counter() - _t
+    _profile['total_run_seconds'] = time.perf_counter() - _profile_started
+    profile_file = os.environ.get('INKCIRCUIT_PROFILE_FILE')
+    if profile_file:
+        try:
+            Path(profile_file).write_text(json.dumps(_profile, allow_nan=False, indent=2), encoding='utf-8')
+        except OSError as exc:
+            print('Profiling sidecar unavailable:', str(exc))
     for msg in status['assumptions']: print('NOTE:',msg)
     for msg in status['errors']: print('ERROR:',msg)
     print('STATUS:',status['status'], '\nSaved:',out)

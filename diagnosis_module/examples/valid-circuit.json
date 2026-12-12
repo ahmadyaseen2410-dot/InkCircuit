@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "circuit_id": "example-series-dc",
+  "image_artifact": null,
+  "nodes": [
+    {"id": "N_POS", "label": "positive rail", "ground": false},
+    {"id": "N_REF", "label": "reference", "ground": true}
+  ],
+  "components": [
+    {"id": "V_SRC", "type": "voltage.dc", "value": 5.0, "unit": "V", "terminals": [{"id": "P", "role": "positive", "node_id": "N_POS"}, {"id": "N", "role": "negative", "node_id": "N_REF"}], "confidence": null, "evidence_refs": []},
+    {"id": "R_LOAD", "type": "resistor", "value": 1000.0, "unit": "ohm", "terminals": [{"id": "1", "role": "passive", "node_id": "N_POS"}, {"id": "2", "role": "passive", "node_id": "N_REF"}], "confidence": null, "evidence_refs": []}
+  ],
+  "observations": [],
+  "constraints": [],
+  "metadata": {"purpose": "schema-validation example only; no simulation result is asserted"}
+}

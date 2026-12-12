@@ -41,7 +41,7 @@ class FixtureWorkspace(Workspace):
             (run/'circuit.cir').write_text('Fixture netlist')
             (run/'simulation.log').write_text('Fixture log')
         elif stage=='Digital schematic':
-            run=Path(args[1]); (run/'digital_simulation.html').write_text('<html>Fixture digital</html>'); (run/'digital_schematic.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>');save(run/'digital_topology.json',{'fixture':True})
+            run=Path(args[1]); (run/'digital_simulation.html').write_text('<html>Fixture digital</html>'); (run/'digital_schematic.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>');save(run/'digital_topology.json',{'fixture':True});save(run/'simulation_results.json',{'components':[c],'nodes':{},'analysis':'fixture'})
         elif stage=='Handwritten view':
             if self.get(folder.name)['filename']=='partial.png':
                 from inkcircuit_web.server import StageError

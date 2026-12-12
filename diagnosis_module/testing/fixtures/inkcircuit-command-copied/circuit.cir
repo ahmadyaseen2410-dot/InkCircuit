@@ -1,0 +1,10 @@
+InkCircuit automatic candidate DC operating point
+R1 N2 N4 2
+C1 N5 0 5e-06
+R2 N1 N5 2
+L1 N2 N3 3
+L2 N4 0 3
+L3 N1 N2 2
+V1 N3 0 DC 5
+.op
+.end

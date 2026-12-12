@@ -1,0 +1,22 @@
+{
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "adapter": "inkcircuit_diagnosis.agent.vlm.Qwen3VL4BAdapter",
+  "weights_directory": "models/Qwen3-VL-4B-Instruct",
+  "cache_directory": ".cache/huggingface",
+  "local_files_only": true,
+  "lazy_load": true,
+  "reuse_loaded_model": true,
+  "max_new_tokens": 384,
+  "max_tool_calls_per_turn": 6,
+  "max_agent_iterations": 2,
+  "preferred_low_memory_candidate": {
+    "format": "GGUF",
+    "quantization": "Q4_K_M",
+    "runtime": "llama.cpp CPU",
+    "status": "not_installed; requires measured memory headroom before use"
+  },
+  "transformers_candidate": {
+    "quantization": "BF16/auto by default; 4-bit bitsandbytes only when CUDA and compatible bitsandbytes are available",
+    "status": "not_installed; no CUDA GPU detected"
+  }
+}

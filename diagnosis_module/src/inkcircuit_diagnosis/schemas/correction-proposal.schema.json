@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inkcircuit-diagnosis:correction-proposal:1.0",
+  "title": "Evidence-backed correction proposal",
+  "type": "object",
+  "required": ["explanation", "evidence_refs", "corrections"],
+  "properties": {
+    "explanation": {"type": "string", "minLength": 1},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "corrections": {"type": "array", "items": {"$ref": "#/$defs/correction"}},
+    "needs_review": {"type": "boolean"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "correction": {
+      "type": "object",
+      "required": ["operation", "args", "rationale", "evidence_refs", "confidence"],
+      "properties": {
+        "operation": {"enum": ["add_component", "remove_component", "modify_type", "set_value", "connect_terminal", "disconnect_terminal", "merge_nets", "split_terminal", "assign_ground"]},
+        "args": {"type": "array"},
+        "kwargs": {"type": "object"},
+        "rationale": {"type": "string", "minLength": 1},
+        "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    }
+  }
+}

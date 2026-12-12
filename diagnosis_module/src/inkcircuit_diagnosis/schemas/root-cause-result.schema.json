@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inkcircuit-diagnosis:root-cause-result:1.0",
+  "title": "Circuit error verification result",
+  "type": "object",
+  "required": ["classification", "confidence", "explanation", "evidence", "findings", "routing", "approval_required", "latencies"],
+  "properties": {
+    "classification": {"enum": ["DRAWING_ERROR", "RECOGNITION_ERROR", "SIMULATION_ERROR", "MIXED_ERROR", "UNCERTAIN"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "explanation": {"type": "string"},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["evidence_id", "source", "kind", "claim", "evidence_refs"], "properties": {"evidence_id": {"type": "string"}, "source": {"type": "string"}, "kind": {"type": "string"}, "claim": {"type": "string"}, "evidence_refs": {"type": "array", "items": {"type": "string"}}, "target_refs": {"type": "array", "items": {"type": "string"}}, "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}, "data": {"type": "object"}}, "additionalProperties": true}},
+    "findings": {"type": "array", "items": {"type": "object", "required": ["code", "message", "evidence_refs"], "properties": {"code": {"type": "string"}, "message": {"type": "string"}, "evidence_refs": {"type": "array", "items": {"type": "string"}}, "component_refs": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": true}},
+    "routing": {"type": "object", "required": ["next_action", "available_tools"], "properties": {"next_action": {"type": "string"}, "available_tools": {"type": "array", "items": {"type": "string"}}, "correction_allowed": {"type": "boolean"}}, "additionalProperties": true},
+    "approval_required": {"type": "boolean"},
+    "latencies": {"type": "object", "required": ["evidence_collection_seconds", "comparison_seconds", "classification_seconds", "routing_seconds", "total_seconds"], "properties": {"evidence_collection_seconds": {"type": "number", "minimum": 0}, "comparison_seconds": {"type": "number", "minimum": 0}, "classification_seconds": {"type": "number", "minimum": 0}, "routing_seconds": {"type": "number", "minimum": 0}, "total_seconds": {"type": "number", "minimum": 0}}, "additionalProperties": true},
+    "correction_workflow": {"type": ["object", "null"]}
+  },
+  "additionalProperties": true
+}

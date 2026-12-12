@@ -1,0 +1,230 @@
+{
+  "source": "YOLO/PARSeq metadata + OpenCV candidate connectivity; review required",
+  "ground": null,
+  "components": [
+    {
+      "id": "R1",
+      "type": "resistor",
+      "value": 2.0,
+      "unit": "ohm",
+      "bbox": [
+        427,
+        206,
+        507,
+        296
+      ],
+      "ocr": [
+        "2Ω"
+      ],
+      "model": null,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N2",
+          "role": "passive",
+          "x": 466,
+          "y": 205
+        },
+        {
+          "id": "P2",
+          "node": "N4",
+          "role": "passive",
+          "x": 462,
+          "y": 297
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "type": "capacitor.unpolarized",
+      "value": 4.9999999999999996e-06,
+      "unit": "f",
+      "bbox": [
+        646,
+        333,
+        766,
+        407
+      ],
+      "ocr": [
+        "5μF"
+      ],
+      "model": null,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N5",
+          "role": "passive",
+          "x": 701,
+          "y": 332
+        },
+        {
+          "id": "P2",
+          "node": "N6",
+          "role": "passive",
+          "x": 706,
+          "y": 408
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "value": 2.0,
+      "unit": "ohm",
+      "bbox": [
+        667,
+        221,
+        744,
+        307
+      ],
+      "ocr": [
+        "2Ω"
+      ],
+      "model": null,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N1",
+          "role": "passive",
+          "x": 699,
+          "y": 220
+        },
+        {
+          "id": "P2",
+          "node": "N5",
+          "role": "passive",
+          "x": 704,
+          "y": 308
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "type": "inductor",
+      "value": 3.0,
+      "unit": "h",
+      "bbox": [
+        287,
+        84,
+        407,
+        145
+      ],
+      "ocr": [
+        "3H"
+      ],
+      "model": null,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N2",
+          "role": "passive",
+          "x": 408,
+          "y": 103
+        },
+        {
+          "id": "P2",
+          "node": "N3",
+          "role": "passive",
+          "x": 286,
+          "y": 123
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "type": "inductor",
+      "value": 3.0,
+      "unit": "h",
+      "bbox": [
+        438,
+        337,
+        518,
+        447
+      ],
+      "ocr": [
+        "3H"
+      ],
+      "model": null,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N4",
+          "role": "passive",
+          "x": 461,
+          "y": 336
+        },
+        {
+          "id": "P2",
+          "node": "N6",
+          "role": "passive",
+          "x": 471,
+          "y": 448
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "type": "inductor",
+      "value": 2.0,
+      "unit": "h",
+      "bbox": [
+        576,
+        63,
+        678,
+        117
+      ],
+      "ocr": [
+        "2H"
+      ],
+      "model": null,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N1",
+          "role": "passive",
+          "x": 679,
+          "y": 81
+        },
+        {
+          "id": "P2",
+          "node": "N2",
+          "role": "passive",
+          "x": 575,
+          "y": 96
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "type": "voltage.dc",
+      "value": 5.0,
+      "unit": "v",
+      "bbox": [
+        64,
+        214,
+        189,
+        354
+      ],
+      "ocr": [
+        "5V"
+      ],
+      "model": null,
+      "connections": [
+        {
+          "id": "P1",
+          "node": "N3",
+          "role": "",
+          "x": 128,
+          "y": 213
+        },
+        {
+          "id": "P2",
+          "node": "N6",
+          "role": "",
+          "x": 133,
+          "y": 355
+        }
+      ]
+    }
+  ]
+}

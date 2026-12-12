@@ -1,0 +1,93 @@
+{
+  "fixture_kind": "SYNTHETIC_TEST_EVIDENCE_NOT_A_REAL_CIRCUIT_IMAGE",
+  "synthetic_fixture": true,
+  "circuit": {
+    "schema_version": "1.0",
+    "circuit_id": "synthetic-phase5-series",
+    "image_artifact": "synthetic:image:schematic-1",
+    "nodes": [
+      {
+        "id": "N1",
+        "ground": false
+      },
+      {
+        "id": "N0",
+        "ground": true
+      }
+    ],
+    "components": [
+      {
+        "id": "V1",
+        "type": "voltage.dc",
+        "value": 5.0,
+        "unit": "V",
+        "confidence": 0.98,
+        "evidence_refs": [
+          "synthetic:detection:V1"
+        ],
+        "terminals": [
+          {
+            "id": "P",
+            "node_id": "N1"
+          },
+          {
+            "id": "N",
+            "node_id": "N0"
+          }
+        ]
+      },
+      {
+        "id": "R1",
+        "type": "resistor",
+        "value": 1000.0,
+        "unit": "ohm",
+        "confidence": 0.9,
+        "evidence_refs": [
+          "synthetic:detection:R1"
+        ],
+        "terminals": [
+          {
+            "id": "1",
+            "node_id": "N1"
+          },
+          {
+            "id": "2",
+            "node_id": "N0"
+          }
+        ]
+      }
+    ],
+    "observations": [],
+    "constraints": [
+      {
+        "kind": "expected_component_value",
+        "component_id": "R1",
+        "expected_value": 2000,
+        "unit": "ohm",
+        "evidence_ref": "synthetic:spec:R1"
+      }
+    ],
+    "metadata": {
+      "synthetic_fixture": true
+    }
+  },
+  "visual_observations": [
+    {
+      "observation_id": "visual-R1",
+      "kind": "value",
+      "claim": "Synthetic visual fixture shows R1 as 1500 ohm.",
+      "evidence_refs": [
+        "synthetic:image:schematic-1"
+      ],
+      "confidence": 0.96,
+      "target_refs": [
+        "R1"
+      ],
+      "attributes": {
+        "value": 1500,
+        "unit": "ohm"
+      }
+    }
+  ],
+  "simulation": null
+}

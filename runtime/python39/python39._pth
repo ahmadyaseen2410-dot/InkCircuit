@@ -1,0 +1,6 @@
+Lib
+.
+..\..\.venv\Lib\site-packages
+..\..\third_party\parseq-main
+..\..
+import site

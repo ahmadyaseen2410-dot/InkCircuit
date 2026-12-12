@@ -2,11 +2,16 @@ import sys
 import re
 import json
 import math
+import os
+import time
+_profile_started = time.perf_counter()
+_imports_started = _profile_started
 import torch
 from pathlib import Path
 from PIL import Image
 from torchvision import transforms
 from ultralytics import YOLO
+_model_import_seconds = time.perf_counter() - _imports_started
 
 from pathlib import Path
 
@@ -15,13 +20,15 @@ PARSEQ_DIR = str(BASE_DIR / "third_party" / "parseq-main")
 
 # ---------------- MODEL LOADING ----------------
 
-repo = Path.home() / "Desktop/Inkcircuit"
-parseq_dir = repo / "third_party/parseq-main"
+repo = BASE_DIR
+parseq_dir = BASE_DIR / "third_party" / "parseq-main"
 
 sys.path.insert(0, str(parseq_dir))
 
 from strhub.data.utils import Tokenizer
 
+_model_init_started = time.perf_counter()
+_parseq_init_started = time.perf_counter()
 ocr = torch.hub.load(
     str(parseq_dir),
     "parseq",
@@ -50,9 +57,13 @@ weights = torch.load(
 
 ocr.load_state_dict(weights, strict=True)
 ocr.eval()
+_parseq_init_seconds = time.perf_counter() - _parseq_init_started
 
+_yolo_init_started = time.perf_counter()
 yolo = YOLO("modela/weights/yolo/finetuned.pt")
 yolo.model.model[-1].max_det = 956
+_yolo_init_seconds = time.perf_counter() - _yolo_init_started
+_model_init_seconds = time.perf_counter() - _model_init_started
 
 print("Both models loaded successfully")
 
@@ -148,8 +159,11 @@ def distance(box1, box2):
 
 image_path = input("Enter image path: ").strip()
 
+_image_decode_started = time.perf_counter()
 image = Image.open(image_path).convert("RGB")
+_image_decode_seconds = time.perf_counter() - _image_decode_started
 
+_detection_started = time.perf_counter()
 result = yolo.predict(
     source=image_path,
     imgsz=640,
@@ -157,6 +171,8 @@ result = yolo.predict(
     max_det=956,
     device="cpu"
 )[0]
+_detection_seconds = time.perf_counter() - _detection_started
+_yolo_speed = getattr(result, "speed", {}) or {}
 
 components = []
 texts = []
@@ -166,6 +182,8 @@ counters = {}
 output = Path("outputs/ocr")
 (output / "crops").mkdir(parents=True, exist_ok=True)
 (output / "results").mkdir(parents=True, exist_ok=True)
+_ocr_preprocess_seconds = 0.0
+_ocr_inference_seconds = 0.0
 
 for i, box in enumerate(result.boxes):
 
@@ -184,6 +202,7 @@ for i, box in enumerate(result.boxes):
 
         x1, y1, x2, y2 = bbox
 
+        _ocr_preprocess_started = time.perf_counter()
         pad = min(20, max(2, 0.15 * max(x2-x1, y2-y1)))
 
         crop = image.crop((
@@ -196,7 +215,9 @@ for i, box in enumerate(result.boxes):
         crop.save(output / "crops" / f"text_{i}.png")
 
         tensor = transform(crop).unsqueeze(0)
+        _ocr_preprocess_seconds += time.perf_counter() - _ocr_preprocess_started
 
+        _ocr_inference_started = time.perf_counter()
         with torch.no_grad():
 
             probabilities = ocr(tensor).softmax(-1)
@@ -204,6 +225,7 @@ for i, box in enumerate(result.boxes):
             labels, scores = ocr.tokenizer.decode(
                 probabilities
             )
+        _ocr_inference_seconds += time.perf_counter() - _ocr_inference_started
 
         detection["text"] = labels[0]
         detection["ocr_confidence"] = (
@@ -242,6 +264,7 @@ for i, box in enumerate(result.boxes):
 diagonal = math.hypot(image.width, image.height)
 max_distance = 0.20 * diagonal
 ambiguity_margin = 0.01 * diagonal
+_association_started = time.perf_counter()
 
 for text in texts:
 
@@ -299,6 +322,8 @@ for text in texts:
     nearest["labels"].append(text["text"])
     text["associated_with"] = nearest["id"]
 
+_association_seconds = time.perf_counter() - _association_started
+
 
 # ---------------- SAVE JSON ----------------
 
@@ -320,6 +345,34 @@ filename = output / "results" / (
 
 with open(filename, "w", encoding="utf-8") as f:
     json.dump(data, f, indent=4, ensure_ascii=False)
+
+_profile_file = os.environ.get("INKCIRCUIT_PROFILE_FILE")
+if _profile_file:
+    try:
+        _model_yaml = getattr(getattr(yolo, "model", None), "yaml", {}) or {}
+        _profile = {
+            "model_import_seconds": _model_import_seconds,
+            "parseq_initialization_seconds": _parseq_init_seconds,
+            "yolo_initialization_seconds": _yolo_init_seconds,
+            "model_initialization_seconds": _model_init_seconds,
+            "image_decode_seconds": _image_decode_seconds,
+            "component_detection_seconds": _detection_seconds,
+            "yolo_reported_speed_ms": _yolo_speed,
+            "ocr_preprocess_and_crop_io_seconds": _ocr_preprocess_seconds,
+            "ocr_inference_seconds": _ocr_inference_seconds,
+            "ocr_association_inclusive_seconds": _association_seconds,
+            "total_script_seconds": time.perf_counter() - _profile_started,
+            "model": {
+                "yolo_weights": "modela/weights/yolo/finetuned.pt",
+                "yolo_architecture_hint": _model_yaml.get("yaml_file", _model_yaml.get("scale", "unspecified")),
+                "parseq_weights": "modela/weights/parseq/best_parseq.pt",
+                "device": "cpu",
+                "torch_cuda_available": torch.cuda.is_available(),
+            },
+        }
+        Path(_profile_file).write_text(json.dumps(_profile, allow_nan=False, indent=2), encoding="utf-8")
+    except Exception as exc:
+        print("Profiling sidecar unavailable:", type(exc).__name__, str(exc))
 
 
 # ---------------- DISPLAY RESULTS ----------------
